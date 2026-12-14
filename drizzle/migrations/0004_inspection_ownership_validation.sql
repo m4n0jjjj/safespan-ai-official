@@ -1,0 +1,3 @@
+CREATE FUNCTION public.owns_inspection(_inspection_id uuid) RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public AS $$ SELECT EXISTS(SELECT 1 FROM public.inspections WHERE id=_inspection_id AND user_id=(select auth.uid())) $$;
+REVOKE ALL ON FUNCTION public.owns_inspection(uuid) FROM public,anon; GRANT EXECUTE ON FUNCTION public.owns_inspection(uuid) TO authenticated,service_role;
+ALTER POLICY "Own inspections" ON public.inspections WITH CHECK(user_id=(select auth.uid()) AND structure_id IN(SELECT id FROM public.structures WHERE user_id=(select auth.uid())) AND (comparison_id IS NULL OR public.owns_inspection(comparison_id)));

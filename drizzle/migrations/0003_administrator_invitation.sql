@@ -1,0 +1,13 @@
+DROP POLICY "Own profile" ON public.profiles;
+DROP POLICY "Admin profile read" ON public.profiles;
+CREATE POLICY "Profiles read by owner or admin" ON public.profiles FOR SELECT TO authenticated USING(user_id=(select auth.uid()) OR (select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY "Own profile insert" ON public.profiles FOR INSERT TO authenticated WITH CHECK(user_id=(select auth.uid()));
+CREATE POLICY "Own profile update" ON public.profiles FOR UPDATE TO authenticated USING(user_id=(select auth.uid())) WITH CHECK(user_id=(select auth.uid()));
+CREATE POLICY "Own profile delete" ON public.profiles FOR DELETE TO authenticated USING(user_id=(select auth.uid()));
+CREATE TABLE public.role_invitations(id uuid PRIMARY KEY DEFAULT gen_random_uuid(),email text NOT NULL,role public.app_role NOT NULL,used_at timestamptz,created_at timestamptz NOT NULL DEFAULT now(),UNIQUE(email,role));
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.role_invitations TO authenticated; GRANT ALL ON public.role_invitations TO service_role;
+ALTER TABLE public.role_invitations ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Only admins manage invitations" ON public.role_invitations FOR ALL TO authenticated USING((select public.has_role((select auth.uid()),'admin'))) WITH CHECK((select public.has_role((select auth.uid()),'admin')));
+CREATE FUNCTION public.accept_role_invitation(_user_id uuid,_email text) RETURNS integer LANGUAGE sql SECURITY DEFINER SET search_path=public AS $$ WITH consumed AS (UPDATE public.role_invitations SET used_at=now() WHERE lower(email)=lower(_email) AND used_at IS NULL RETURNING role),granted AS (INSERT INTO public.user_roles(user_id,role) SELECT _user_id,role FROM consumed ON CONFLICT(user_id,role) DO NOTHING RETURNING id) SELECT count(*)::integer FROM granted $$;
+REVOKE ALL ON FUNCTION public.accept_role_invitation(uuid,text) FROM public,anon,authenticated; GRANT EXECUTE ON FUNCTION public.accept_role_invitation(uuid,text) TO service_role;
+INSERT INTO public.role_invitations(email,role) VALUES ('m4noj2006@gmail.com','admin') ON CONFLICT(email,role) DO NOTHING;

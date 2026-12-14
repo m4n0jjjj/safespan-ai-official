@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SAFESPAN AI</string>
+    <string name="workspace_url">https://safespanai.lovable.app</string>
+    <string name="browser_required">Install or enable an Android browser, then reopen SAFESPAN AI.</string>
+    <string name="close">Close</string>
+</resources>

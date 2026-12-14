@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796966139728,
+      "tag": "0000_safespan_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796966632830,
+      "tag": "0001_structure_media_library",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796969216404,
+      "tag": "0002_admin_role_management",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796969271433,
+      "tag": "0003_administrator_invitation",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796969598437,
+      "tag": "0004_inspection_ownership_validation",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797001201794,
+      "tag": "0005_restrict_has_role_to_self",
+      "breakpoints": true
+    }
+  ]
+}

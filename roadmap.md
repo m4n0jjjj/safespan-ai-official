@@ -1,0 +1,20 @@
+# SAFESPAN AI roadmap
+- [x] Build and signature-verify a browser-backed Android test APK; published mobile workspace loads without page errors or horizontal overflow
+- [ ] Verify APK installation, account sign-in, uploads and PDF downloads on Android — requires a real Android phone; no emulator is available here
+- [x] Secure accounts, owner-only records, and private storage
+- [x] Professional dashboard, complete navigation, themes, and labelled example workspace
+- [x] Structure registration, editing, deletion, search, export, and permanent history
+- [x] Original photo uploads and genuine AI visual screening
+- [x] Saved results, approximate annotations, historical side-by-side comparison, and downloadable PDF reports
+- [x] In-app schedules, reminders, and completion notifications
+- [x] Drone photograph inspection, video storage, point-cloud imports, and interactive 3D viewing
+- [x] Administrator role management and processing overview
+- [x] Administrator invitation reserved for the designated email; activates on verified sign-in
+- [x] Verified photo-to-PDF flow, reload persistence, reminders, profiles, mobile layout, 3D controls, and non-admin denial
+- [ ] Specialized segmentation, calibrated measurements, reliable crack matching, deformation analysis — requires an external validated vision/measurement service and calibrated datasets
+- [ ] Engineer approval/signatures and explicit cross-account sharing — requires a defined verified-review and sharing policy; currently intentionally unavailable
+- [ ] Full hosted sign-in/sign-up/logout completion — localhost callbacks are refused by the hosted provider; authorization starts and test-account access verified
+- [ ] PWA/offline and automated email reminders — not configured; current reminders are in-app
+- [x] Swiss Modernism redesign foundation: palette, typography, squarer shapes, "Structural Intelligence" dashboard, mobile bottom navigation
+- [ ] Redesign brief, remaining: engineer assignments & project-manager/viewer roles, draft/submit inspection status, engineer verification vs AI findings, GPS capture, guided mobile inspection steps, offline drafts with sync queue
+- [ ] Native Capacitor Android build (camera, GPS, splash, release APK + AAB) — needs a full Android Gradle toolchain build; current APK is a browser-backed launcher
